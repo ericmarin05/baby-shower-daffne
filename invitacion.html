@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baby Shower - Dafne</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --fondo: #faf3ef;          /* Crema rosado muy suave */
+      --rosa-palo: #d9a7a8;      /* Rosa pastel / blush */
+      --rosa-oscuro: #b87c7f;    /* Rosa palo profundo */
+      --dorado: #c59b5f;         /* Dorado elegante */
+      --dorado-claro: #e3c28d;   /* Dorado champaña */
+      --beige: #e9dfd5;          /* Arena / osito claro */
+      --texto: #5a4a42;          /* Café cálido */
+      --blanco: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--fondo);
+      background-image: radial-gradient(rgba(217, 167, 168, 0.35) 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--texto);
+      display: flex;
+      justify-content: center;
+      padding: 15px;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* --- ANIMACIONES GLOBALES --- */
+    @keyframes flotar {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes latido {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    @keyframes pulsoBoton {
+      0%, 100% { box-shadow: 0 4px 12px rgba(184, 124, 127, 0.25); }
+      50% { box-shadow: 0 6px 20px rgba(184, 124, 127, 0.55); }
+    }
+
+    @keyframes parpadeoSuave {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    @keyframes caerSuave {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.7; }
+      85% { opacity: 0.7; }
+      100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* --- PARTÍCULAS FLOTANTES --- */
+    .particulas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .particula {
+      position: absolute;
+      top: -10vh;
+      font-size: 14px;
+      opacity: 0;
+      animation: caerSuave linear infinite;
+    }
+
+    /* --- MARCO PRINCIPAL TIPO ARCO --- */
+    .marco {
+      background: linear-gradient(180deg, #fffdfb 0%, #fcf6f2 100%);
+      max-width: 430px;
+      width: 100%;
+      border-radius: 215px 215px 18px 18px;
+      border: 2px solid var(--dorado);
+      box-shadow: 0 14px 35px rgba(184, 124, 127, 0.18);
+      padding: 38px 24px 42px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .marco::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 205px 205px 12px 12px;
+      border: 1px solid rgba(197, 155, 95, 0.45);
+      pointer-events: none;
+    }
+
+    .icono-tema {
+      font-size: 2.1rem;
+      margin-bottom: 4px;
+      display: inline-block;
+      animation: flotar 3.2s ease-in-out infinite;
+    }
+
+    .titulo-evento {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      letter-spacing: 3px;
+      color: var(--rosa-oscuro);
+      line-height: 1.05;
+      font-weight: 600;
+    }
+
+    .sub-mom {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.1rem;
+      color: var(--dorado);
+      margin-top: 8px;
+      font-weight: normal;
+    }
+
+    .nombre-bebe {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.2rem;
+      color: var(--rosa-oscuro);
+      margin: 2px 0 10px;
+      font-weight: normal;
+      line-height: 1;
+      animation: flotar 4.5s ease-in-out infinite;
+    }
+
+    /* --- PORTADA CON SOBRE --- */
+    #portadaSobre {
+      position: fixed;
+      inset: 0;
+      background-color: var(--fondo);
+      background-image: radial-gradient(rgba(217, 167, 168, 0.35) 1px, transparent 1px);
+      background-size: 22px 22px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+      z-index: 100;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+
+    #portadaSobre.oculto {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .sobre-wrap {
+      position: relative;
+      width: 260px;
+      height: 165px;
+      margin: 22px auto 10px;
+      background: var(--rosa-palo);
+      border-radius: 6px;
+      box-shadow: 0 12px 24px rgba(184, 124, 127, 0.28);
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: transform 0.25s ease;
+    }
+
+    .sobre-wrap:hover { transform: scale(1.03); }
+
+    .solapa {
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-left: 130px solid transparent;
+      border-right: 130px solid transparent;
+      border-top: 90px solid #c99294;
+      transform-origin: top;
+      transition: transform 0.6s ease;
+      z-index: 2;
+    }
+
+    .sobre-wrap.abierto .solapa {
+      transform: rotateX(180deg);
+    }
+
+    .sello-cera {
+      position: relative;
+      z-index: 3;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--dorado-claro), var(--dorado));
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.9rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.22);
+      border: 2px solid #f5dfc0;
+      animation: latido 2s ease-in-out infinite;
+    }
+
+    .texto-clic {
+      font-size: 0.72rem;
+      letter-spacing: 1.5px;
+      color: var(--rosa-oscuro);
+      text-transform: uppercase;
+      margin-top: 12px;
+      font-weight: 600;
+      animation: parpadeoSuave 2.2s ease-in-out infinite;
+    }
+
+    /* --- INVITACIÓN COMPLETA --- */
+    #contenido {
+      display: none;
+      width: 100%;
+      justify-content: center;
+    }
+
+    #contenido.visible {
+      display: flex;
+      animation: aparecer 0.9s ease forwards;
+    }
+
+    .btn-play {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--blanco);
+      border: 1.5px solid var(--dorado);
+      color: var(--dorado);
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 5px;
+      transition: transform 0.2s;
+    }
+
+    .btn-play.reproduciendo {
+      animation: latido 1.6s ease-in-out infinite;
+    }
+
+    .label-play {
+      font-size: 0.65rem;
+      letter-spacing: 1.5px;
+      color: var(--dorado);
+      margin-bottom: 12px;
+    }
+
+    .seccion {
+      margin: 26px 0;
+      opacity: 0;
+    }
+
+    #contenido.visible .seccion {
+      animation: aparecer 0.8s ease forwards;
+    }
+
+    /* Retrasos escalonados para entrada elegante */
+    #contenido.visible .seccion:nth-of-type(1) { animation-delay: 0.2s; }
+    #contenido.visible .seccion:nth-of-type(2) { animation-delay: 0.35s; }
+    #contenido.visible .seccion:nth-of-type(3) { animation-delay: 0.5s; }
+    #contenido.visible .seccion:nth-of-type(4) { animation-delay: 0.65s; }
+    #contenido.visible .seccion:nth-of-type(5) { animation-delay: 0.8s; }
+    #contenido.visible .seccion:nth-of-type(6) { animation-delay: 0.95s; }
+    #contenido.visible .seccion:nth-of-type(7) { animation-delay: 1.1s; }
+
+    .cursiva-titulo {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.3rem;
+      color: var(--dorado);
+      font-weight: normal;
+      line-height: 1;
+    }
+
+    .mayus-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      letter-spacing: 2px;
+      color: var(--rosa-oscuro);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .texto-suave {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: var(--texto);
+    }
+
+    /* Fecha */
+    .fecha-fila {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin: 14px 0 6px;
+      color: var(--rosa-oscuro);
+    }
+
+    .fecha-dia {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.7rem;
+      font-weight: 600;
+      color: var(--dorado);
+      line-height: 1;
+      display: inline-block;
+      animation: latido 3s ease-in-out infinite;
+    }
+
+    .fecha-borde {
+      border-top: 1px solid var(--dorado);
+      border-bottom: 1px solid var(--dorado);
+      padding: 4px 10px;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* Contador */
+    .contador {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--rosa-oscuro);
+    }
+
+    .cont-item span {
+      display: block;
+      font-size: 1.9rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .cont-item small {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.58rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--dorado);
+    }
+
+    .dos-puntos {
+      font-size: 1.5rem;
+      color: var(--dorado);
+      margin-top: -12px;
+      animation: parpadeoSuave 1s ease-in-out infinite;
+    }
+
+    /* Caja de puestos reservados */
+    .caja-puestos {
+      background: #fdf2f2;
+      border: 1px dashed var(--rosa-palo);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      font-size: 0.88rem;
+      color: var(--rosa-oscuro);
+    }
+
+    .caja-puestos strong {
+      font-size: 1.05rem;
+      color: var(--dorado);
+    }
+
+    /* Botones */
+    .btn-rosa {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--rosa-palo), var(--rosa-oscuro));
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 28px;
+      border-radius: 25px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-top: 14px;
+      box-shadow: 0 4px 12px rgba(184, 124, 127, 0.25);
+      transition: transform 0.2s;
+      animation: pulsoBoton 2.6s ease-in-out infinite;
+    }
+
+    .btn-rosa:hover { transform: scale(1.04); }
+
+    /* Dress code colores */
+    .paleta {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .muestra {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(197, 155, 95, 0.4);
+      animation: flotar 3.5s ease-in-out infinite;
+    }
+    .muestra:nth-child(2) { animation-delay: 0.3s; }
+    .muestra:nth-child(3) { animation-delay: 0.6s; }
+
+    /* Foto + Polaroid Ultrasonido */
+    .galeria-embarazo {
+      position: relative;
+      margin: 28px auto;
+      max-width: 300px;
+    }
+
+    .foto-principal {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+      border: 3px solid var(--beige);
+      box-shadow: 0 6px 18px rgba(90, 74, 66, 0.12);
+    }
+
+    .polaroid {
+      position: absolute;
+      bottom: -18px;
+      left: -14px;
+      width: 105px;
+      background: #fff;
+      padding: 6px 6px 18px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.16);
+      transform: rotate(-8deg);
+    }
+
+    .polaroid img {
+      width: 100%;
+      display: block;
+    }
+
+    .separador {
+      width: 65px;
+      height: 1px;
+      background: var(--dorado);
+      margin: 22px auto;
+      opacity: 0.65;
+    } 
+  </style>
+</head>
+<body>
+
+  <!-- Partículas suaves flotando en el fondo -->
+  <div class="particulas" aria-hidden="true">
+    <span class="particula" style="left: 8%;  animation-duration: 12s; animation-delay: 0s;">🧸🎀🧸🎀</span>
+    <span class="particula" style="left: 22%; animation-duration: 15s; animation-delay: 2s;">🧸🎀🧸🎀</span>
+    <span class="particula" style="left: 40%; animation-duration: 11s; animation-delay: 4s;">🧸🎀🧸🎀</span>
+    <span class="particula" style="left: 60%; animation-duration: 14s; animation-delay: 1s;">🧸🎀🧸🎀</span>
+    <span class="particula" style="left: 78%; animation-duration: 16s; animation-delay: 3s;">🧸🎀🧸🎀</span>
+    <span class="particula" style="left: 90%; animation-duration: 13s; animation-delay: 5s;">🎀🧸🧸🎀</span>
+  </div>
+
+  <!-- Música de fondo (guarda tu canción como musica.mp3 en la misma carpeta) -->
+ <audio id="audioFondo" loop>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+  <!-- 1. PORTADA CON SOBRE -->
+  <div id="portadaSobre">
+    <div class="marco">
+      <div class="icono-tema">🧸🎀</div>
+      <div class="titulo-evento">BABY<br>SHOWER</div>
+      <div class="nombre-bebe">Daffne Amely</div>
+
+      <div class="sobre-wrap" id="sobreBtn">
+        <div class="solapa"></div>
+        <div class="sello-cera">D</div>
+      </div>
+      <p class="texto-clic">Clic para ver la invitación</p>
+    </div>
+  </div>
+
+  <!-- 2. INVITACIÓN COMPLETA -->
+  <main id="contenido">
+    <div class="marco">
+      <!-- Play Música -->
+      <button class="btn-play" id="btnMusica" title="Reproducir / Pausar">▶️</button>
+      <p class="label-play">PLAY</p>
+
+      <div class="icono-tema">🎀 🧸</div>
+      <p class="texto-suave" style="font-weight: 600; color: var(--rosa-oscuro); margin-bottom: 10px;">
+        ¡Una princesita está por llegar!
+      </p>
+      <div class="titulo-evento">BABY<br>SHOWER</div>
+      <div class="nombre-bebe">Daffne Amely</div>
+
+      <!-- Mensaje -->
+      <div class="seccion">
+        <p class="texto-suave">
+          Con mucha ilusión queremos invitarte a celebrar la próxima llegada de nuestra pequeña.
+        </p>
+        <p class="texto-suave" style="margin-top: 10px;">
+          Una tarde llena de amor, alegría y dulces momentos para celebrar a nuestra bebé.
+        </p>
+      </div>
+
+      <div class="separador"></div>
+
+      <!-- Fecha y Hora -->
+      <div class="seccion">
+        <p class="texto-suave">Acompáñanos el día:</p>
+        <div class="fecha-fila">
+          <span class="fecha-borde">Sábado</span>
+          <span class="fecha-dia">30</span>
+          <span class="fecha-borde">Enero</span>
+        </div>
+        <p style="font-size: 0.9rem; letter-spacing: 2px; color: var(--rosa-oscuro); font-weight: 600;">
+          2027 • 3:00 p. m.
+        </p>
+      </div>
+
+      <!-- Cuenta regresiva -->
+      <div class="seccion">
+        <p class="cursiva-titulo">Cuenta</p>
+        <p class="mayus-sub">Regresiva</p>
+        <div class="contador" id="contador">
+          <div class="cont-item"><span id="dias">00</span><small>Días</small></div>
+          <div class="dos-puntos">:</div>
+          <div class="cont-item"><span id="horas">00</span><small>Horas</small></div>
+          <div class="dos-puntos">:</div>
+          <div class="cont-item"><span id="minutos">00</span><small>Minutos</small></div>
+          <div class="dos-puntos">:</div>
+          <div class="cont-item"><span id="segundos">00</span><small>Segundos</small></div>
+        </div>
+      </div>
+
+      <div class="separador"></div>
+
+     <!-- Lugar -->
+      <div class="seccion">
+        <p class="cursiva-titulo">Lugar</p>
+    
+        <p class="texto-suave">
+          Hotel Piramidal, Salon Ramses<br>
+          Santiago, Veraguas.
+        </p>
+        <a class="btn-rosa" href="https://maps.app.goo.gl/RaNkCCdzWnJ9HADz6" target="_blank" rel="noopener noreferrer">
+          Google Maps
+        </a>
+        <a class="btn-rosa" href="https://waze.com/ul?q=Hotel%20Piramidal%20Santiago%20Veraguas" target="_blank" rel="noopener noreferrer">
+          Waze
+        </a>
+      </div>
+
+      <!-- Puestos reservados -->
+      <div class="seccion">
+        <p class="cursiva-titulo">Te esperamos</p>
+        <div class="caja-puestos">
+          Hemos reservado <strong id="puestos">2</strong> puestos especiales para ti.
+        </div>
+      </div>
+
+    
+     <!-- Muestra de cariño -->
+      <div class="seccion">
+        <p class="cursiva-titulo">Muestra de cariño</p>
+        <p class="mayus-sub">Lluvia de sobres</p>
+        <div class="icono-tema" style="font-size: 2rem; margin-top: 8px;">✉️</div>
+      </div>
+
+      <div class="separador"></div>
+
+      <!-- Confirmación -->
+      <div class="seccion">
+        <p class="cursiva-titulo">Confirmar asistencia hasta el 1 de enero de 2027</p>
+        <p class="texto-suave" style="margin-top:8px;">
+          Tu presencia hará este momento aún más especial.
+        </p>
+        <a class="btn-rosa" id="btnWhatsapp" href="#" role="button">Confirmar por WhatsApp</a>
+      </div>
+
+      <p class="texto-suave" style="margin-top:28px; font-size:0.72rem;">
+        Con amor, esperamos celebrar contigo 💕
+      </p>
+    </div>
+  </main>
+
+  <script>
+    const portada = document.getElementById('portadaSobre');
+    const sobre = document.getElementById('sobreBtn');
+    const contenido = document.getElementById('contenido');
+    const audio = document.getElementById('audioFondo');
+    const btnMusica = document.getElementById('btnMusica');
+
+    // Leer puestos dinámicos desde la URL (ej: invitacion.html?puestos=2)
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('puestos')) {
+      document.getElementById('puestos').textContent = params.get('puestos');
+    }
+
+    sobre.addEventListener('click', function () {
+      sobre.classList.add('abierto');
+
+      setTimeout(function () {
+        portada.classList.add('oculto');
+        contenido.classList.add('visible');
+
+        audio.play().then(function () {
+          btnMusica.textContent = '⏸️';
+          btnMusica.classList.add('reproduciendo');
+        }).catch(function () {
+          btnMusica.textContent = '▶️';
+          btnMusica.classList.remove('reproduciendo');
+        });
+      }, 650);
+    });
+
+    btnMusica.addEventListener('click', function () {
+      if (audio.paused) {
+        audio.play().then(function () {
+          btnMusica.textContent = '⏸️';
+          btnMusica.classList.add('reproduciendo');
+        }).catch(function () {});
+      } else {
+        audio.pause();
+        btnMusica.textContent = '▶️';
+        btnMusica.classList.remove('reproduciendo');
+      }
+    });
+
+    // Cuenta regresiva para el 30 de enero de 2027 a las 3:00 p. m.
+    const fechaEvento = new Date('2027-01-30T15:00:00-05:00');
+
+    function actualizarContador() {
+      const diferencia = fechaEvento.getTime() - Date.now();
+
+      if (diferencia <= 0) {
+        document.getElementById('dias').textContent = '00';
+        document.getElementById('horas').textContent = '00';
+        document.getElementById('minutos').textContent = '00';
+        document.getElementById('segundos').textContent = '00';
+        return;
+      }
+
+      const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diferencia / (1000 * 60 * 60)) % 24);
+      const minutos = Math.floor((diferencia / (1000 * 60)) % 60);
+      const segundos = Math.floor((diferencia / 1000) % 60);
+
+      document.getElementById('dias').textContent = String(dias).padStart(2, '0');
+      document.getElementById('horas').textContent = String(horas).padStart(2, '0');
+      document.getElementById('minutos').textContent = String(minutos).padStart(2, '0');
+      document.getElementById('segundos').textContent = String(segundos).padStart(2, '0');
+    }
+
+    actualizarContador();
+    setInterval(actualizarContador, 1000);
+
+    
+
+    // Enlace directo a WhatsApp
+    document.getElementById('btnWhatsapp').addEventListener('click', function (event) {
+      event.preventDefault();
+      const numeroAnfitriona = '50769417110';
+      const mensaje = encodeURIComponent('¡Hola! Confirmo mi asistencia al Baby Shower de Daffne Amely.');
+      window.open('https://wa.me/' + numeroAnfitriona + '?text=' + mensaje, '_blank', 'noopener,noreferrer');
+    });
+  </script>
+</body>
+</html>
